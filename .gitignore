@@ -11,3 +11,5 @@ venv/
 .venv/
 .idea/
 .vscode/
+cloudflared.exe
+keys.txt
