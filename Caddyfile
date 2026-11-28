@@ -1,0 +1,4 @@
+# Automatic HTTPS (Let's Encrypt). WebSockets (WSS) are proxied automatically.
+{$DOMAIN} {
+	reverse_proxy web:8000
+}

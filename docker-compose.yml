@@ -1,0 +1,59 @@
+# Self-hosted stack: PostgreSQL + app (+ optional Caddy for automatic HTTPS).
+#   cp .env.example .env   # fill in the secrets first
+#   docker compose up -d --build
+#   docker compose --profile https up -d --build     # with HTTPS (needs DOMAIN pointing at this server)
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: unicrypt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: unicrypt
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unicrypt -d unicrypt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql://unicrypt:${POSTGRES_PASSWORD}@db:5432/unicrypt
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      MESSAGE_MASTER_KEY: ${MESSAGE_MASTER_KEY:?set MESSAGE_MASTER_KEY in .env}
+      PROFESSOR_INVITE_CODE: ${PROFESSOR_INVITE_CODE:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      FORCE_HTTPS: ${FORCE_HTTPS:-false}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+    volumes:
+      - uploads:/data/uploads
+    ports:
+      - "8000:8000"
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      DOMAIN: ${DOMAIN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}UniCrypt - Secure university chat{% endblock %}
+{% block content %}
+<section class="hero text-center mb-4">
+  <img src="/static/images/logo.svg" width="72" alt="" class="mb-3">
+  <h1 class="display-5 fw-bold" data-i18n="hero_title">Talk securely. Learn cryptography by doing.</h1>
+  <p class="lead mx-auto" style="max-width:720px" data-i18n="hero_text"></p>
+  <div class="d-flex gap-2 justify-content-center flex-wrap">
+    {% if user %}
+      <a class="btn btn-uc btn-lg" href="/dashboard" data-i18n="nav_dashboard">Dashboard</a>
+      <a class="btn btn-outline-light btn-lg" href="/lab" data-i18n="open_lab">Open the lab</a>
+    {% else %}
+      <a class="btn btn-uc btn-lg" href="/register" data-i18n="get_started">Get started</a>
+      <a class="btn btn-outline-light btn-lg" href="/security" data-i18n="nav_security">Security info</a>
+    {% endif %}
+  </div>
+</section>
+<div class="row g-3">
+  {% for icon, k in (("chat-dots","chat"),("shield-lock","e2e"),("braces-asterisk","lab"),("mic","voice")) %}
+  <div class="col-12 col-md-6 col-xl-3"><div class="card feature-card h-100"><div class="card-body">
+    <i class="bi bi-{{ icon }} fs-1 text-uc"></i>
+    <h5 class="mt-2" data-i18n="feat_{{ k }}"></h5><p class="text-body-secondary mb-0" data-i18n="feat_{{ k }}_t"></p>
+  </div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

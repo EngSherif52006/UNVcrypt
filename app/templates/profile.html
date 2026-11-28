@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Profile - UniCrypt{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-person-circle text-uc"></i> <span data-i18n="profile_title"></span></h3>
+<div class="row g-3">
+  <div class="col-12 col-lg-7"><div class="card"><div class="card-body">
+    <div class="d-flex align-items-center gap-3 mb-3"><div id="avatar-box"></div>
+      <label class="btn btn-outline-secondary btn-sm mb-0"><i class="bi bi-camera"></i> <span data-i18n="change_photo"></span><input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp" hidden></label></div>
+    <form id="profile-form" novalidate>
+      <div class="mb-3"><label class="form-label" data-i18n="username">Username</label><input class="form-control" value="{{ user.username }}" disabled></div>
+      <div class="mb-3"><label class="form-label" for="full_name" data-i18n="full_name"></label><input id="full_name" class="form-control" minlength="2" maxlength="100" value="{{ user.full_name }}"></div>
+      <div class="mb-3"><label class="form-label" for="department" data-i18n="department"></label>
+        <select id="department" class="form-select">{% for d in departments %}<option {{ 'selected' if d == user.department }}>{{ d }}</option>{% endfor %}</select></div>
+      <div class="mb-3"><label class="form-label" for="bio" data-i18n="bio"></label><textarea id="bio" class="form-control" rows="3" maxlength="500">{{ user.bio or '' }}</textarea></div>
+      {% if user.role == "professor" %}<div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="accepts" {{ 'checked' if user.accepts_messages }}><label class="form-check-label" for="accepts" data-i18n="accepts_messages"></label></div>{% endif %}
+      <div id="profile-error" class="alert alert-danger d-none"></div>
+      <button class="btn btn-uc" type="submit" data-i18n="save"></button>
+    </form>
+  </div></div></div>
+  <div class="col-12 col-lg-5"><div class="card"><div class="card-header fw-semibold"><i class="bi bi-key"></i> <span data-i18n="secure_keys"></span></div><div class="card-body">
+    <p id="keys-status" class="mb-2"></p><div id="fp-box" class="d-none"><div class="small fw-semibold" data-i18n="fingerprint"></div><pre class="lab-out" id="fp"></pre><div class="small text-body-secondary" data-i18n="fingerprint_help"></div></div>
+  </div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/e2e.js"></script><script src="/static/js/profile.js"></script>{% endblock %}

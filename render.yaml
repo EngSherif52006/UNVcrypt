@@ -1,0 +1,31 @@
+# Render Blueprint: Render > New > Blueprint > pick this GitHub repository.
+services:
+  - type: web
+    name: unicrypt
+    runtime: docker
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: unicrypt-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MESSAGE_MASTER_KEY
+        sync: false   # you paste your own (python scripts/generate_keys.py) and keep it stable
+      - key: PROFESSOR_INVITE_CODE
+        sync: false
+
+databases:
+  - name: unicrypt-db
+    databaseName: unicrypt
+    user: unicrypt

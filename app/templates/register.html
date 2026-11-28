@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register - UniCrypt{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-6">
+<div class="card shadow-sm"><div class="card-body p-4">
+  <h3 class="mb-3" data-i18n="register_title">Create your account</h3>
+  <form id="register-form" novalidate>
+    <div class="mb-3"><label class="form-label" data-i18n="role">Role</label>
+      <div class="btn-group w-100" role="group">
+        <input type="radio" class="btn-check" name="role" id="role-student" value="student" checked><label class="btn btn-outline-uc" for="role-student" data-i18n="student">Student</label>
+        <input type="radio" class="btn-check" name="role" id="role-professor" value="professor"><label class="btn btn-outline-uc" for="role-professor" data-i18n="professor">Professor</label>
+      </div></div>
+    <div class="mb-3"><label class="form-label" for="full_name" data-i18n="full_name">Full name</label><input class="form-control" id="full_name" required minlength="2" maxlength="100" autocomplete="name"></div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6"><label class="form-label" for="username" data-i18n="username">Username</label><input class="form-control" id="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.]+" autocomplete="username"></div>
+      <div class="col-md-6"><label class="form-label" for="department" data-i18n="department">Department</label>
+        <select class="form-select" id="department">{% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="row g-3 mb-1">
+      <div class="col-md-6"><label class="form-label" for="password" data-i18n="password">Password</label><input class="form-control" id="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></div>
+      <div class="col-md-6"><label class="form-label" for="password2" data-i18n="confirm_password">Confirm</label><input class="form-control" id="password2" type="password" required autocomplete="new-password"></div>
+    </div>
+    <div class="form-text mb-3" data-i18n="pw_rule"></div>
+    <div class="mb-3 d-none" id="invite-box"><label class="form-label" for="invite_code" data-i18n="invite_code"></label><input class="form-control" id="invite_code" maxlength="128"></div>
+    <div id="form-error" class="alert alert-danger d-none" role="alert"></div>
+    <button class="btn btn-uc w-100" type="submit" data-i18n="nav_register">Register</button>
+  </form>
+  <p class="mt-3 mb-0 text-center"><span data-i18n="have_account"></span> <a href="/login" data-i18n="nav_login"></a></p>
+</div></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/auth.js"></script>{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - UniCrypt{% endblock %}
+{% block content %}
+<h3 class="mb-3"><span data-i18n="dash_welcome">Welcome</span>, {{ user.full_name }}</h3>
+<div class="row g-3">
+  <div class="col-12 col-xl-5">
+    <div class="card mb-3"><div class="card-header fw-semibold" data-i18n="prefs">Communication preferences</div>
+      <div class="card-body"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="accepts"><label class="form-check-label" for="accepts" data-i18n="accepts_messages"></label></div>
+        <a class="btn btn-outline-uc btn-sm mt-3" href="/voice"><i class="bi bi-mic"></i> <span data-i18n="voice_profile"></span></a></div></div>
+    <div class="card"><div class="card-header fw-semibold" data-i18n="my_conversations">My conversations</div>
+      <div class="list-group list-group-flush" id="conv-list"><div class="p-3 text-body-secondary" data-i18n="loading"></div></div></div>
+  </div>
+  <div class="col-12 col-xl-7">
+    <div class="card h-100"><div class="card-header fw-semibold" data-i18n="find_students">Find students</div>
+      <div class="card-body">
+        <div class="row g-2 mb-3">
+          <div class="col-sm-7"><input id="q" class="form-control" data-i18n-placeholder="search_ph" maxlength="64"></div>
+          <div class="col-sm-5"><select id="dept" class="form-select"><option value="" data-i18n="all">All</option>{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select></div>
+        </div>
+        <div class="row g-2" id="results"></div>
+      </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/dashboard.js"></script>{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Security - UniCrypt{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-lock text-uc"></i> <span data-i18n="sec_title"></span></h3>
+<div class="lang-en">
+<div class="card mb-3"><div class="card-body"><h5>Two chat modes - what the server can see</h5>
+<div class="table-responsive"><table class="table"><thead><tr><th></th><th>Server-encrypted</th><th>End-to-end (E2E)</th></tr></thead><tbody>
+<tr><td>Who encrypts</td><td>The server (AES-256-GCM, master key from environment)</td><td>Your browser (AES-256-GCM, key from ECDH P-256 + HKDF)</td></tr>
+<tr><td>Can the server read messages?</td><td class="text-danger fw-semibold">Yes</td><td class="text-success fw-semibold">No (it stores ciphertext, nonce and tag only)</td></tr>
+<tr><td>Protects against</td><td>Database leaks and stolen backups, network sniffing (HTTPS/WSS)</td><td>All of the above plus a curious or compromised server</td></tr>
+<tr><td>Integrity check</td><td>Server verifies the GCM tag when reading</td><td>Recipient's browser verifies the GCM tag; modified messages are rejected</td></tr></tbody></table></div>
+<p class="mb-0">UniCrypt does not claim that every message is end-to-end encrypted. Only messages sent in E2E mode are.</p></div></div>
+<div class="card mb-3"><div class="card-body"><h5>Key-sharing workflow (E2E mode)</h5><ol>
+<li>Each user creates an ECDH P-256 key pair in the browser and chooses a secure-chat passphrase.</li>
+<li>The private key is encrypted in the browser with a key derived from that passphrase (PBKDF2-SHA256) and stored on the server. The server cannot decrypt it.</li>
+<li>The public key is published. Two users derive the same shared secret, then HKDF-SHA256 turns it into the AES-256-GCM key. The key is never sent anywhere.</li>
+<li>Every message uses a fresh random 96-bit nonce. The conversation and sender ID are authenticated as additional data, so ciphertext cannot be moved to another chat.</li></ol>
+<p class="mb-0"><strong>Limitation:</strong> the server hands out public keys, so a malicious server could substitute one. Compare key fingerprints with your contact over another channel. Metadata (who talks to whom, when, message size) is always visible to the server.</p></div></div>
+<div class="card mb-3"><div class="card-body"><h5>Other protections</h5><ul class="mb-0">
+<li>Passwords hashed with Argon2id; never stored in plaintext. Login attempts are rate-limited.</li>
+<li>Secrets and the master key come from environment variables, never from the database or the source code.</li>
+<li>Voice files are stored encrypted with AES-GCM (server mode or E2E mode) and only participants can download them.</li>
+<li>HTTPS/WSS, HSTS, strict Content-Security-Policy, SameSite cookies, role-based access control.</li>
+<li>Classical ciphers and DES in the lab are for learning only. They are vulnerable to cryptanalysis or brute force.</li></ul></div></div>
+</div>
+<div class="lang-ar">
+<div class="card mb-3"><div class="card-body"><h5>وضعان للشات - إيه اللي السيرفر يقدر يشوفه</h5>
+<div class="table-responsive"><table class="table"><thead><tr><th></th><th>مشفّر على السيرفر</th><th>طرف لطرف (E2E)</th></tr></thead><tbody>
+<tr><td>مين بيشفّر</td><td>السيرفر (AES-256-GCM بمفتاح رئيسي من متغيرات البيئة)</td><td>متصفحك (AES-256-GCM بمفتاح من ECDH P-256 مع HKDF)</td></tr>
+<tr><td>السيرفر يقدر يقرأ الرسائل؟</td><td class="text-danger fw-semibold">أيوه</td><td class="text-success fw-semibold">لا (بيخزن النص المشفر والـ nonce والـ tag بس)</td></tr>
+<tr><td>بيحمي من</td><td>تسريب قاعدة البيانات والنسخ الاحتياطية المسروقة والتنصت على الشبكة (HTTPS/WSS)</td><td>كل اللي فات ومعاهم سيرفر فضولي أو مخترق</td></tr>
+<tr><td>فحص السلامة</td><td>السيرفر بيتحقق من GCM tag وقت القراءة</td><td>متصفح المستلم بيتحقق من الـ tag والرسائل المعدلة بتترفض</td></tr></tbody></table></div>
+<p class="mb-0">UniCrypt مبيدّعيش إن كل الرسائل طرف لطرف. الرسائل المبعوتة بوضع E2E بس هي اللي كده.</p></div></div>
+<div class="card mb-3"><div class="card-body"><h5>مشاركة المفاتيح (وضع E2E)</h5><ol>
+<li>كل مستخدم بيعمل زوج مفاتيح ECDH P-256 في المتصفح وبيختار كلمة سر للشات الآمن.</li>
+<li>المفتاح الخاص بيتشفر في المتصفح بمفتاح مشتق من كلمة السر دي (PBKDF2-SHA256) وبيتخزن على السيرفر. السيرفر ميقدرش يفكه.</li>
+<li>المفتاح العام بيتنشر. الطرفين بيطلّعوا نفس السر المشترك وبعدين HKDF-SHA256 بيحوله لمفتاح AES-256-GCM. المفتاح مبيتبعتش لأي مكان.</li>
+<li>كل رسالة بتستخدم nonce عشوائي 96 بت جديد. ومعرّف المحادثة والمرسل بيتوثقوا كبيانات إضافية، فمينفعش ينقلوا النص المشفر لمحادثة تانية.</li></ol>
+<p class="mb-0"><strong>عيب:</strong> السيرفر هو اللي بيوزع المفاتيح العامة، فسيرفر خبيث ممكن يبدّل مفتاح. قارن بصمة المفتاح مع الشخص التاني من قناة مختلفة. والـ metadata (مين بيكلم مين ومتى وحجم الرسالة) السيرفر شايفها دايمًا.</p></div></div>
+<div class="card mb-3"><div class="card-body"><h5>حمايات تانية</h5><ul class="mb-0">
+<li>كلمات المرور بتتخزن بـ Argon2id ومش بتتخزن نص عادي. ومحاولات الدخول محدودة.</li>
+<li>الأسرار والمفتاح الرئيسي من متغيرات البيئة، مش من قاعدة البيانات ولا الكود.</li>
+<li>الملفات الصوتية بتتخزن مشفرة بـ AES-GCM ومحدش غير المشاركين يقدر ينزلها.</li>
+<li>HTTPS/WSS وHSTS وسياسة Content-Security-Policy صارمة وكوكيز SameSite وصلاحيات حسب الدور.</li>
+<li>الشيفرات الكلاسيكية وDES في المعمل للتعلم بس. بتتكسر بالتحليل التشفيري أو بالتجربة.</li></ul></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Voice - UniCrypt{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-mic text-uc"></i> <span data-i18n="nav_voice"></span></h3>
+<div class="row g-3">
+  <div class="col-12 col-xl-6">
+    <div class="card mb-3"><div class="card-header fw-semibold" data-i18n="send_voice"></div><div class="card-body">
+      <label class="form-label" for="conv-select" data-i18n="choose_conv"></label>
+      <select id="conv-select" class="form-select mb-3"></select>
+      <div class="d-flex gap-2 align-items-center mb-2 flex-wrap">
+        <button class="btn btn-outline-secondary" id="rec-btn"><i class="bi bi-mic"></i> <span data-i18n="record"></span></button>
+        <span id="rec-state" class="text-danger small d-none"><span class="rec-dot"></span> <span id="rec-time">0:00</span></span>
+        <label class="btn btn-outline-secondary mb-0"><i class="bi bi-upload"></i> <span data-i18n="upload_audio"></span><input type="file" id="audio-file" accept="audio/*" hidden></label>
+      </div>
+      <div id="preview-box" class="d-none">
+        <audio id="preview-audio" controls class="w-100 mb-2"></audio>
+        <button class="btn btn-uc btn-sm" id="send-voice"><i class="bi bi-send"></i> <span data-i18n="send_voice"></span></button>
+        <button class="btn btn-outline-danger btn-sm" id="discard-voice" data-i18n="discard"></button>
+        {% if user.role == "professor" %}
+        <hr><div class="mb-2"><input id="save-title" class="form-control form-control-sm" data-i18n-placeholder="voice_title" maxlength="100"></div>
+        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="consent"><label class="form-check-label small" for="consent" data-i18n="consent_voice"></label></div>
+        <button class="btn btn-outline-uc btn-sm" id="save-voice"><i class="bi bi-bookmark-plus"></i> <span data-i18n="save_voice"></span></button>
+        <div class="small text-body-secondary mt-2"><i class="bi bi-patch-check"></i> <span data-i18n="real_rec"></span></div>
+        {% endif %}
+      </div>
+      <p class="small text-body-secondary mt-3 mb-0"><i class="bi bi-info-circle"></i> AES-256-GCM. <span class="lang-en">For end-to-end encrypted voice, record from the Chat page in E2E mode.</span><span class="lang-ar">للصوت المشفر طرف لطرف سجّل من صفحة الشات بوضع E2E.</span></p>
+    </div></div>
+    {% if user.role == "professor" %}
+    <div class="card"><div class="card-header fw-semibold" data-i18n="voice_profile"></div><div class="list-group list-group-flush" id="saved-list"></div></div>
+    {% endif %}
+  </div>
+  <div class="col-12 col-xl-6">
+    <div class="card"><div class="card-header fw-semibold" data-i18n="voice_inbox"></div><div class="list-group list-group-flush" id="inbox"></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/e2e.js"></script><script src="/static/js/recorder.js"></script><script src="/static/js/voice_page.js"></script>
+{% endblock %}

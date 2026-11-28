@@ -1,0 +1,13 @@
+.env
+.dev_secrets.json
+*.db
+*.sqlite3
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+.idea/
+.vscode/

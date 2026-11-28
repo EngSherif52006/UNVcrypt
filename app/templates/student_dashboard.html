@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - UniCrypt{% endblock %}
+{% block content %}
+<h3 class="mb-3"><span data-i18n="dash_welcome">Welcome</span>, {{ user.full_name }}</h3>
+<div class="row g-3">
+  <div class="col-12 col-xl-5">
+    <div class="card h-100"><div class="card-header fw-semibold" data-i18n="my_conversations">My conversations</div>
+      <div class="list-group list-group-flush" id="conv-list"><div class="p-3 text-body-secondary" data-i18n="loading"></div></div></div>
+  </div>
+  <div class="col-12 col-xl-7">
+    <div class="card h-100"><div class="card-header">
+      <ul class="nav nav-pills" id="target-tabs">
+        <li class="nav-item"><button class="nav-link active" data-target="professor" data-i18n="find_professors">Professors</button></li>
+        <li class="nav-item"><button class="nav-link" data-target="student" data-i18n="find_students">Students</button></li>
+      </ul></div>
+      <div class="card-body">
+        <div class="row g-2 mb-3">
+          <div class="col-sm-7"><input id="q" class="form-control" data-i18n-placeholder="search_ph" maxlength="64"></div>
+          <div class="col-sm-5"><select id="dept" class="form-select"><option value="" data-i18n="all">All</option>{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select></div>
+        </div>
+        <div class="row g-2" id="results"></div>
+      </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/dashboard.js"></script>{% endblock %}
